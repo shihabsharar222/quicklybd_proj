@@ -1,0 +1,700 @@
+.animation-stage {
+    position: relative;
+    width: 100%;
+    height: 120px;
+    background: #f7f7f7;
+    border-radius: 12px;
+    overflow: hidden;
+    border-bottom: 4px solid #e0e0e0;
+}
+
+:root {
+    --pk-yellow: #F6D02F;
+    --pk-red: #E84638;
+    --pk-dark: #222;
+}
+
+.pikachu-container {
+    position: absolute;
+    bottom: 10px;
+    width: 80px;
+    height: 80px;
+    z-index: 10;
+    transition: left 2s linear, transform 0.2s;
+}
+
+.pk-body {
+    position: absolute;
+    bottom: 0;
+    left: 15px;
+    width: 50px;
+    height: 45px;
+    background: var(--pk-yellow);
+    border-radius: 40% 40% 35% 35%;
+    z-index: 5;
+}
+
+.pk-head {
+    position: absolute;
+    top: 5px;
+    left: 8px;
+    width: 65px;
+    height: 55px;
+    background: var(--pk-yellow);
+    border-radius: 45%;
+    z-index: 10;
+}
+
+.pk-ear {
+    position: absolute;
+    top: -25px;
+    width: 15px;
+    height: 45px;
+    background: var(--pk-yellow);
+    border-radius: 50% 50% 0 0;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.pk-ear::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 30%;
+    background: var(--pk-dark);
+    transform: skewY(10deg);
+}
+
+.pk-ear.left {
+    left: 5px;
+    transform: rotate(-35deg);
+}
+
+.pk-ear.right {
+    right: 5px;
+    transform: rotate(35deg);
+}
+
+.pk-eye {
+    position: absolute;
+    top: 22px;
+    width: 8px;
+    height: 8px;
+    background: var(--pk-dark);
+    border-radius: 50%;
+    animation: pk-blink 3s infinite;
+}
+
+.pk-eye.left {
+    left: 15px;
+}
+
+.pk-eye.right {
+    right: 15px;
+}
+
+.pk-cheek {
+    position: absolute;
+    top: 32px;
+    width: 12px;
+    height: 12px;
+    background: var(--pk-red);
+    border-radius: 50%;
+}
+
+.pk-cheek.left {
+    left: 5px;
+}
+
+.pk-cheek.right {
+    right: 5px;
+}
+
+.pk-nose {
+    position: absolute;
+    top: 32px;
+    left: 30px;
+    width: 4px;
+    height: 2px;
+    background: var(--pk-dark);
+}
+
+.pk-mouth {
+    position: absolute;
+    top: 35px;
+    left: 28px;
+    width: 8px;
+    height: 4px;
+    border-bottom: 2px solid var(--pk-dark);
+    border-radius: 0 0 10px 10px;
+}
+
+.pk-leg {
+    position: absolute;
+    bottom: -2px;
+    width: 12px;
+    height: 15px;
+    background: var(--pk-yellow);
+    border-radius: 0 0 10px 10px;
+    z-index: 6;
+}
+
+.pk-leg.left {
+    left: 20px;
+}
+
+.pk-leg.right {
+    right: 25px;
+    background: #dcb310;
+    z-index: 4;
+}
+
+.pk-arm {
+    position: absolute;
+    top: 35px;
+    width: 12px;
+    height: 18px;
+    background: var(--pk-yellow);
+    border-radius: 10px;
+    z-index: 11;
+}
+
+.pk-arm.left {
+    left: 15px;
+    transform: rotate(30deg);
+}
+
+.pk-arm.right {
+    right: 10px;
+    transform: rotate(-30deg);
+    background: #dcb310;
+    z-index: 4;
+}
+
+.pk-tail {
+    position: absolute;
+    bottom: 15px;
+    left: -20px;
+    width: 40px;
+    height: 50px;
+    z-index: 1;
+    animation: pk-wag 3s infinite ease-in-out;
+}
+
+.pk-tail-seg {
+    position: absolute;
+    background: var(--pk-yellow);
+}
+
+.ts1 {
+    width: 10px;
+    height: 20px;
+    bottom: 0;
+    right: 10px;
+    background: #8B4513;
+    transform: rotate(-20deg);
+}
+
+.ts2 {
+    width: 15px;
+    height: 10px;
+    bottom: 15px;
+    right: 5px;
+    transform: rotate(20deg);
+}
+
+.ts3 {
+    width: 25px;
+    height: 30px;
+    bottom: 15px;
+    right: 0;
+    transform: rotate(-10deg);
+    clip-path: polygon(0 0, 100% 0, 50% 100%, 0 100%);
+}
+
+.pk-box {
+    position: absolute;
+    width: 24px;
+    height: 20px;
+    background: #d4a373;
+    border: 2px solid #a8784e;
+    z-index: 20;
+    display: none;
+    top: 40px;
+    left: 28px;
+}
+
+.pk-box::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    top: 8px;
+    background: #a8784e;
+}
+
+.pk-exclamation {
+    position: absolute;
+    top: -30px;
+    left: 35px;
+    font-size: 24px;
+    font-weight: bold;
+    color: red;
+    animation: pk-bounce 1s infinite;
+    display: none;
+}
+
+.scene-door {
+    position: absolute;
+    right: 20px;
+    bottom: 0;
+    font-size: 60px;
+    color: #795548;
+    display: none;
+}
+
+.pk-speed-layer {
+    position: absolute;
+    top: 0;
+    left: -60px;
+    width: 100px;
+    height: 100%;
+    pointer-events: none;
+    display: none;
+}
+
+.pk-line {
+    position: absolute;
+    height: 2px;
+    background: rgba(200, 200, 200, 0.8);
+    border-radius: 2px;
+    opacity: 0;
+    right: 0;
+    animation: speed-streak 0.6s infinite linear;
+}
+
+.pk-line:nth-child(1) {
+    top: 20px;
+    width: 50px;
+    animation-delay: 0s;
+}
+
+.pk-line:nth-child(2) {
+    top: 50px;
+    width: 30px;
+    animation-delay: 0.2s;
+}
+
+.pk-line:nth-child(3) {
+    top: 70px;
+    width: 60px;
+    animation-delay: 0.4s;
+}
+
+.pk-spark {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #FFD700;
+    border-radius: 2px;
+    transform: rotate(45deg);
+    opacity: 0;
+    animation: spark-flash 0.4s infinite;
+}
+
+.pk-spark:nth-child(4) {
+    top: 30px;
+    right: 20px;
+    animation-delay: 0.1s;
+    border-color: yellow;
+}
+
+.pk-spark:nth-child(5) {
+    top: 60px;
+    right: 40px;
+    animation-delay: 0.3s;
+    border-color: #ffeb3b;
+}
+
+.pk-dust {
+    position: absolute;
+    bottom: -5px;
+    right: 20px;
+    width: 15px;
+    height: 15px;
+    background: #e0e0e0;
+    border-radius: 50%;
+    opacity: 0;
+    animation: dust-puff 0.5s infinite linear;
+}
+
+@keyframes pk-blink {
+
+    0%,
+    48%,
+    52%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    50% {
+        transform: scaleY(0.1);
+    }
+}
+
+@keyframes pk-wag {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(10deg);
+    }
+}
+
+@keyframes pk-bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes pk-run-leg {
+    from {
+        transform: rotate(-40deg);
+    }
+
+    to {
+        transform: rotate(40deg);
+    }
+}
+
+@keyframes pk-run-body {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes pk-knock {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    20% {
+        transform: rotate(-10deg);
+    }
+
+    40% {
+        transform: rotate(10deg);
+    }
+
+    60% {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes speed-streak {
+    0% {
+        transform: translateX(0);
+        opacity: 0;
+        width: 10px;
+    }
+
+    50% {
+        opacity: 1;
+        width: 60px;
+    }
+
+    100% {
+        transform: translateX(-60px);
+        opacity: 0;
+        width: 10px;
+    }
+}
+
+@keyframes spark-flash {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(45deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(45deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.5) rotate(90deg);
+    }
+}
+
+@keyframes dust-puff {
+    0% {
+        transform: translate(0, 0) scale(0.5);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translate(-20px, -5px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+.express-stage.state-pending .pk-exclamation {
+    display: block;
+}
+
+.express-stage.state-pending .pikachu-container {
+    left: 10%;
+}
+
+.express-stage.state-picked .pk-box {
+    display: block;
+}
+
+.express-stage.state-picked .pikachu-container {
+    left: 10%;
+}
+
+.express-stage.state-out_for_delivery .pk-box {
+    display: block;
+}
+
+.express-stage.state-out_for_delivery .pikachu-container {
+    left: 60%;
+    transform: skewX(-15deg);
+    animation: pk-run-body 0.15s infinite alternate;
+}
+
+.express-stage.state-out_for_delivery .pk-speed-layer {
+    display: block;
+}
+
+.express-stage.state-out_for_delivery .pk-leg.left {
+    animation: pk-run-leg 0.15s infinite alternate;
+}
+
+.express-stage.state-out_for_delivery .pk-leg.right {
+    animation: pk-run-leg 0.15s infinite alternate-reverse;
+}
+
+.express-stage.state-out_for_delivery .pk-tail {
+    transform: rotate(20deg);
+    animation: none;
+}
+
+.express-stage.state-out_for_delivery .pk-ear {
+    transform: rotate(-40deg);
+    right: 15px;
+    top: -20px;
+}
+
+.express-stage.state-arrived .pk-box {
+    display: block;
+}
+
+.express-stage.state-arrived .pikachu-container {
+    left: calc(100% - 140px);
+    animation: pk-knock 0.5s infinite;
+}
+
+.express-stage.state-arrived .pk-arm.right {
+    transform: rotate(-60deg);
+}
+
+.express-stage.state-arrived .scene-door {
+    display: block;
+}
+
+
+.turtle-container {
+    position: absolute;
+    bottom: 10px;
+    width: 60px;
+    height: 40px;
+    transition: left 2s linear, transform 0.5s ease;
+    left: 10%;
+}
+
+.tl-shell {
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    width: 45px;
+    height: 30px;
+    background: #4caf50;
+    border-radius: 50% 50% 0 0;
+    z-index: 5;
+    border: 2px solid #388e3c;
+}
+
+.tl-head {
+    position: absolute;
+    top: 5px;
+    right: -5px;
+    width: 20px;
+    height: 18px;
+    background: #8bc34a;
+    border-radius: 50%;
+    z-index: 4;
+}
+
+.tl-eye {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 3px;
+    height: 3px;
+    background: #000;
+    border-radius: 50%;
+}
+
+.tl-leg {
+    position: absolute;
+    bottom: 0;
+    width: 8px;
+    height: 10px;
+    background: #8bc34a;
+    z-index: 3;
+    animation: turtle-leg 1s infinite alternate;
+}
+
+.tl-leg.f {
+    right: 15px;
+}
+
+.tl-leg.b {
+    left: 10px;
+    animation-delay: 0.5s;
+}
+
+.tl-box {
+    position: absolute;
+    top: -15px;
+    left: 10px;
+    width: 20px;
+    height: 15px;
+    background: #d4a373;
+    border: 1px solid #8d6e63;
+    z-index: 6;
+    display: none;
+}
+
+.tl-exclamation {
+    position: absolute;
+    top: 50px;
+    left: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    color: red;
+    animation: tl-bounce 1s infinite;
+    display: none;
+    transform: rotate(180deg);
+}
+
+@keyframes turtle-leg {
+    from {
+        transform: rotate(-15deg);
+    }
+
+    to {
+        transform: rotate(15deg);
+    }
+}
+
+@keyframes tl-bounce {
+
+    0%,
+    100% {
+        transform: rotate(180deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(180deg) translateY(-5px);
+    }
+}
+
+
+.turtle-stage.state-pending .turtle-container {
+    transform: rotate(180deg) translateY(10px);
+}
+
+.turtle-stage.state-pending .tl-exclamation {
+    display: block;
+}
+
+.turtle-stage.state-pending .tl-leg {
+    animation-duration: 0.2s;
+}
+
+.turtle-stage.state-handed_over .turtle-container {
+    left: 20%;
+}
+
+.turtle-stage.state-handed_over .tl-box {
+    display: block;
+}
+
+.turtle-stage.state-picked .turtle-container {
+    left: 60%;
+}
+
+.turtle-stage.state-picked .tl-box {
+    display: block;
+}
+
+.turtle-stage.state-out_for_delivery .turtle-container {
+    left: 70%;
+}
+
+.turtle-stage.state-out_for_delivery .tl-box {
+    display: block;
+}
+
+.turtle-stage.state-arrived .turtle-container {
+    left: calc(100% - 100px);
+    animation: none;
+}
+
+.turtle-stage.state-arrived .tl-leg {
+    animation: none;
+}
+
+.turtle-stage.state-arrived .tl-box {
+    display: block;
+}
+
+.turtle-stage.state-arrived .scene-door {
+    display: block;
+}
+
+.turtle-stage.state-delivered .turtle-container {
+    left: 10%;
+    transform: rotate(180deg) translateY(10px);
+}
+
+.turtle-stage.state-delivered .tl-exclamation {
+    display: block;
+}
+
+.turtle-stage.state-delivered .tl-leg {
+    animation-duration: 0.2s;
+}
+
+.turtle-stage.state-delivered .scene-door {
+    display: none;
+}

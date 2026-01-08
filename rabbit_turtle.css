@@ -1,0 +1,547 @@
+.animation-stage {
+    position: relative;
+    width: 100%;
+    height: 120px;
+    background: #f7f7f7;
+    border-radius: 12px;
+    overflow: hidden;
+    border-bottom: 4px solid #e0e0e0;
+}
+
+:root {
+    --rb-fur: #ffffff;
+    --rb-shadow: #e0e0e0;
+    --rb-pink: #ffb7b2;
+    --rb-dark: #333;
+}
+
+.rabbit-container {
+    position: absolute;
+    bottom: 10px;
+    width: 80px;
+    height: 80px;
+    z-index: 10;
+    transition: left 2s linear, transform 0.2s;
+}
+
+.rb-body {
+    position: absolute;
+    bottom: 0;
+    left: 20px;
+    width: 40px;
+    height: 45px;
+    background: var(--rb-fur);
+    border-radius: 50% 50% 40% 40%;
+    z-index: 5;
+    box-shadow: inset -3px -3px var(--rb-shadow);
+}
+
+.rb-belly {
+    position: absolute;
+    bottom: 5px;
+    left: 30px;
+    width: 20px;
+    height: 25px;
+    background: #fff0f0;
+    border-radius: 50%;
+    z-index: 6;
+    opacity: 0.8;
+}
+
+.rb-head {
+    position: absolute;
+    top: 5px;
+    left: 15px;
+    width: 50px;
+    height: 45px;
+    background: var(--rb-fur);
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow: inset -3px -3px var(--rb-shadow);
+}
+
+.rb-ear {
+    position: absolute;
+    top: -30px;
+    width: 12px;
+    height: 45px;
+    background: var(--rb-fur);
+    border-radius: 10px 10px 0 0;
+    transform-origin: bottom center;
+    z-index: 1;
+    border: 1px solid var(--rb-shadow);
+    border-bottom: none;
+}
+
+.rb-ear::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 3px;
+    width: 6px;
+    height: 30px;
+    background: var(--rb-pink);
+    border-radius: 10px 10px 0 0;
+}
+
+.rb-ear.left {
+    left: 10px;
+    transform: rotate(-10deg);
+}
+
+.rb-ear.right {
+    right: 10px;
+    transform: rotate(10deg);
+}
+
+.rb-eye {
+    position: absolute;
+    top: 18px;
+    width: 6px;
+    height: 8px;
+    background: var(--rb-dark);
+    border-radius: 50%;
+    animation: rb-blink 4s infinite;
+}
+
+.rb-eye.left {
+    left: 12px;
+}
+
+.rb-eye.right {
+    right: 12px;
+}
+
+.rb-nose {
+    position: absolute;
+    top: 25px;
+    left: 22px;
+    width: 6px;
+    height: 4px;
+    background: var(--rb-pink);
+    border-radius: 50%;
+}
+
+.rb-mouth {
+    position: absolute;
+    top: 28px;
+    left: 22px;
+    width: 6px;
+    height: 4px;
+    border-bottom: 2px solid var(--rb-dark);
+    border-radius: 50%;
+}
+
+.rb-leg {
+    position: absolute;
+    bottom: -2px;
+    width: 14px;
+    height: 18px;
+    background: var(--rb-fur);
+    border-radius: 10px;
+    z-index: 6;
+    box-shadow: inset -2px -2px var(--rb-shadow);
+}
+
+.rb-leg.left {
+    left: 15px;
+}
+
+.rb-leg.right {
+    right: 25px;
+    z-index: 4;
+    background: var(--rb-shadow);
+}
+
+.rb-arm {
+    position: absolute;
+    top: 35px;
+    width: 12px;
+    height: 16px;
+    background: var(--rb-fur);
+    border-radius: 10px;
+    z-index: 11;
+}
+
+.rb-arm.left {
+    left: 15px;
+    transform: rotate(30deg);
+}
+
+.rb-arm.right {
+    right: 15px;
+    transform: rotate(-30deg);
+    z-index: 4;
+    background: var(--rb-shadow);
+}
+
+.rb-tail {
+    position: absolute;
+    bottom: 10px;
+    left: 15px;
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    z-index: 4;
+    box-shadow: -1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.rb-box {
+    position: absolute;
+    width: 24px;
+    height: 20px;
+    background: #d4a373;
+    border: 2px solid #a8784e;
+    z-index: 20;
+    display: none;
+    top: 40px;
+    left: 28px;
+}
+
+.rb-box::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    top: 8px;
+    background: #a8784e;
+}
+
+.rb-exclamation {
+    position: absolute;
+    top: -40px;
+    left: 30px;
+    font-size: 24px;
+    font-weight: bold;
+    color: red;
+    animation: rb-bounce 1s infinite;
+    display: none;
+}
+
+.scene-door {
+    position: absolute;
+    right: 20px;
+    bottom: 0;
+    font-size: 60px;
+    color: #795548;
+    display: none;
+}
+
+.rb-speed-layer {
+    position: absolute;
+    top: 0;
+    left: -60px;
+    width: 100px;
+    height: 100%;
+    pointer-events: none;
+    display: none;
+}
+
+.rb-line {
+    position: absolute;
+    height: 2px;
+    background: rgba(200, 200, 200, 0.8);
+    right: 0;
+    opacity: 0;
+    animation: speed-streak 0.6s infinite linear;
+}
+
+.rb-line:nth-child(1) {
+    top: 30px;
+    width: 50px;
+}
+
+.rb-line:nth-child(2) {
+    top: 60px;
+    width: 30px;
+    animation-delay: 0.2s;
+}
+
+.rb-dust {
+    position: absolute;
+    bottom: -5px;
+    right: 10px;
+    width: 12px;
+    height: 12px;
+    background: #ddd;
+    border-radius: 50%;
+    opacity: 0;
+    animation: dust-puff 0.4s infinite linear;
+}
+
+@keyframes rb-blink {
+
+    0%,
+    48%,
+    52%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    50% {
+        transform: scaleY(0.1);
+    }
+}
+
+@keyframes rb-bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes rb-run-leg {
+    from {
+        transform: rotate(-40deg);
+    }
+
+    to {
+        transform: rotate(40deg);
+    }
+}
+
+@keyframes rb-run-body {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes rb-knock {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-10deg);
+    }
+
+    75% {
+        transform: rotate(10deg);
+    }
+}
+
+@keyframes speed-streak {
+    0% {
+        transform: translateX(0);
+        opacity: 0;
+        width: 10px;
+    }
+
+    50% {
+        opacity: 1;
+        width: 60px;
+    }
+
+    100% {
+        transform: translateX(-60px);
+        opacity: 0;
+        width: 10px;
+    }
+}
+
+@keyframes dust-puff {
+    0% {
+        transform: translate(0, 0) scale(0.5);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translate(-20px, -5px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+.state-pending .rb-exclamation {
+    display: block;
+}
+
+.state-pending .rabbit-container {
+    left: 10%;
+}
+
+.state-picked .rb-box {
+    display: block;
+}
+
+.state-picked .rabbit-container {
+    left: 10%;
+}
+
+.state-picked .rb-arm {
+    top: 38px;
+}
+
+.state-picked .rb-arm.left {
+    left: 17px;
+    transform: rotate(20deg);
+}
+
+.state-picked .rb-arm.right {
+    right: 17px;
+    transform: rotate(-20deg);
+}
+
+.state-out_for_delivery .rb-box {
+    display: block;
+}
+
+.state-out_for_delivery .rabbit-container {
+    left: 60%;
+    transform: skewX(-20deg);
+    animation: rb-run-body 0.15s infinite alternate;
+}
+
+.state-out_for_delivery .rb-speed-layer {
+    display: block;
+}
+
+.state-out_for_delivery .rb-leg.left {
+    animation: rb-run-leg 0.15s infinite alternate;
+}
+
+.state-out_for_delivery .rb-leg.right {
+    animation: rb-run-leg 0.15s infinite alternate-reverse;
+}
+
+.state-out_for_delivery .rb-ear.left {
+    transform: rotate(-60deg);
+    top: -38px;
+}
+
+.state-out_for_delivery .rb-ear.right {
+    transform: rotate(-50deg);
+    top: -38px;
+}
+
+.state-out_for_delivery .rb-arm {
+    top: 38px;
+}
+
+.state-out_for_delivery .rb-arm.left {
+    left: 17px;
+    transform: rotate(10deg);
+}
+
+.state-out_for_delivery .rb-arm.right {
+    right: 17px;
+    transform: rotate(-10deg);
+}
+
+.state-arrived .rb-box {
+    display: block;
+}
+
+.state-arrived .rabbit-container {
+    left: calc(100% - 130px);
+    animation: rb-knock 0.4s infinite;
+}
+
+.state-arrived .rb-arm.right {
+    transform: rotate(-60deg);
+}
+
+.state-arrived .scene-door {
+    display: block;
+}
+
+
+.turtle-container {
+    position: absolute;
+    bottom: 10px;
+    width: 60px;
+    height: 40px;
+    animation: turtle-walk-across 15s linear infinite;
+}
+
+.tl-shell {
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    width: 45px;
+    height: 30px;
+    background: #4caf50;
+    border-radius: 50% 50% 0 0;
+    z-index: 5;
+    border: 2px solid #388e3c;
+}
+
+.tl-head {
+    position: absolute;
+    top: 5px;
+    right: -5px;
+    width: 20px;
+    height: 18px;
+    background: #8bc34a;
+    border-radius: 50%;
+    z-index: 4;
+}
+
+.tl-eye {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 3px;
+    height: 3px;
+    background: #000;
+    border-radius: 50%;
+}
+
+.tl-leg {
+    position: absolute;
+    bottom: 0;
+    width: 8px;
+    height: 10px;
+    background: #8bc34a;
+    z-index: 3;
+    animation: turtle-leg 2s infinite alternate;
+}
+
+.tl-leg.f {
+    right: 15px;
+}
+
+.tl-leg.b {
+    left: 10px;
+    animation-delay: 0.5s;
+}
+
+.tl-box {
+    position: absolute;
+    top: -15px;
+    left: 17px;
+    width: 20px;
+    height: 15px;
+    background: #d4a373;
+    border: 1px solid #8d6e63;
+    z-index: 6;
+}
+
+@keyframes turtle-walk-across {
+    from {
+        left: 20%;
+    }
+
+    to {
+        left: 20%;
+    }
+}
+
+@keyframes turtle-leg {
+    from {
+        transform: rotate(-15deg);
+    }
+
+    to {
+        transform: rotate(15deg);
+    }
+}
